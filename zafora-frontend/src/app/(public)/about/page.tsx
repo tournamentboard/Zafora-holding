@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa6";
 
-import logo from "@/src/assets/logo.png";
 import Image from "next/image";
 
 const fade = (delay = 0) => ({
@@ -212,7 +211,7 @@ export default function About() {
             {/* Left — Dark card */}
             <motion.div {...fade(0)} className="rounded-3xl bg-[#173f35] text-white p-10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/3 translate-x-1/3" />
-              <Image src={logo} alt="Zafora Holdings" className="h-14 w-auto mb-8 opacity-90" style={{ filter: "brightness(0) invert(1)" }} />
+              <Image src={"/logo.png"} width={140} height={140} alt="Zafora Holdings" className="h-14 w-auto mb-8 opacity-90" style={{ filter: "brightness(0) invert(1)" }} />
               <blockquote className="text-2xl font-semibold leading-snug mb-6 relative z-10">
                 "{d.identity.quote}"
               </blockquote>
