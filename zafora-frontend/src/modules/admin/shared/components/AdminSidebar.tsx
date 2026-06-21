@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { ROUTES, API } from "@/src/lib/url-helpers";
 import { apiAxios, clearTokens } from "@/src/lib/api-helpers";
-import logo from "@/src/assets/logo.png";
 
 type NavItem = { label: string; href: string; icon: React.ElementType; desc: string };
 type NavGroup = { group: string; items: NavItem[] };
@@ -166,7 +165,7 @@ export default function AdminSidebar() {
     <aside className="w-64 bg-white border-r border-[#e5ded3] hidden md:flex flex-col shadow-sm shrink-0">
       <div className="h-16 flex items-center px-5 border-b border-[#e5ded3] shrink-0">
         <Link href={ROUTES.ADMIN.ROOT}>
-          <Image src={logo} alt="Zafora Holding" className="h-9 w-auto object-contain" />
+          <Image src={"/logo.png"} width={140} height={140} alt="Zafora Holding" className="h-9 w-auto object-contain" />
         </Link>
       </div>
 

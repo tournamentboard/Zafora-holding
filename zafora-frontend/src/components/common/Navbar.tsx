@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useGetSiteSettings } from "@/src/modules/admin/content/services/site-settings.service";
-import logo from "@/src/assets/logo.png";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
@@ -38,28 +37,29 @@ export default function Navbar() {
           .filter((l: any) => l.visible !== false)
           .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
       }
-    } catch {}
+    } catch { }
     return DEFAULT_LINKS;
   })();
 
+
   return (
     <nav className="relative w-full border-b border-[#e5ded3]" style={{ background: "rgba(247,244,239,0.97)" }}>
-      <div className="container mx-auto px-4 pt-0 md:px-8 py-3 flex items-center justify-between">
+      <div className="container mx-auto px-4 pt-2 md:px-8 py-3 flex items-center justify-between">
         <Link href="/" className="flex flex-col justify-center gap-1 shrink-0">
-         <div
-         className="h-[120px] w-auto overflow-hidden"
-         >
-          {branding.logoUrl ? (
-            <img src={branding.logoUrl} alt={branding.siteName} className="h-[160px] w-auto object-contain" loading="eager" />
-          ) : (
-            <Image src={logo} alt={branding.siteName} className="h-[160px] w-auto object-contain" priority />
-          )}
-         </div>
-          {branding.tagline && (
+          <div
+            className="w-auto flex items-center justify-center overflow-hidden"
+          >
+            {branding.logoUrl ? (
+              <img src={branding.logoUrl} alt={branding.siteName} className="h-[160px] w-auto object-contain" loading="eager" />
+            ) : (
+              <img src={"/logo.png"} alt={branding.siteName} className="h-[80px] sm:h-[100px] w-auto object-cover" />
+            )}
+          </div>
+          {/* {branding.tagline && (
             <span className="text-[7px] text-[#8a958f] mt-1 font-semibold tracking-widest uppercase leading-tight">
               {branding.tagline}
             </span>
-          )}
+          )} */}
         </Link>
 
         {/* Desktop Nav */}
@@ -71,9 +71,8 @@ export default function Navbar() {
                 href={link.href}
                 target={link.openNewTab ? "_blank" : undefined}
                 rel={link.openNewTab ? "noopener noreferrer" : undefined}
-                className={`text-sm font-medium transition-colors hover:text-[#173f35] ${
-                  pathname === link.href ? "text-[#173f35] font-semibold" : "text-[#65736f]"
-                }`}
+                className={`text-sm font-medium transition-colors hover:text-[#173f35] ${pathname === link.href ? "text-[#173f35] font-semibold" : "text-[#65736f]"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -110,11 +109,10 @@ export default function Navbar() {
               target={link.openNewTab ? "_blank" : undefined}
               rel={link.openNewTab ? "noopener noreferrer" : undefined}
               onClick={() => setIsMobileMenuOpen(false)}
-              className={`text-base font-medium p-3 rounded-xl transition-colors ${
-                pathname === link.href
+              className={`text-base font-medium p-3 rounded-xl transition-colors ${pathname === link.href
                   ? "text-[#173f35] bg-[#efe3cf] font-semibold"
                   : "text-[#65736f] hover:text-[#173f35] hover:bg-[#efe3cf]"
-              }`}
+                }`}
             >
               {link.label}
             </Link>
