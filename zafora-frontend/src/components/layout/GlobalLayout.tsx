@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ReactNode } from "react";
 
 import Navbar from "../common/Navbar";
-import logo from "@/src/assets/logo.png";
+
 import { useGetSiteSettings } from "@/src/modules/admin/content/services/site-settings.service";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
@@ -81,8 +81,8 @@ export default function GlobalLayout({ children }: { children: ReactNode }) {
                   style={{ filter: "brightness(0) invert(1)" }}
                 />
               ) : (
-                <Image
-                  src={logo}
+                <img
+                  src={"/logo.png"}
                   alt="Zafora Holdings"
                   className="h-14 w-auto object-contain mb-5"
                   style={{ filter: "brightness(0) invert(1)" }}

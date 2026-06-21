@@ -2,7 +2,6 @@ import { apiClient } from "@/src/lib/api-helpers";
 import { API } from "@/src/lib/url-helpers";
 import { Clock, Mail } from "lucide-react";
 import Image from "next/image";
-import logo from "@/src/assets/logo.png";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Maintenance — Zafora Holdings" };
@@ -34,8 +33,8 @@ export default async function MaintenancePage() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4" style={{ background: "#f7f4ef" }}>
       <div className="w-full max-w-lg text-center">
-        <Image
-          src={logo}
+        <img
+          src={"/logo.png"}
           alt="Zafora Holdings"
           className="h-24 w-auto mx-auto mb-10 opacity-80"
           style={{ imageRendering: "auto" }}
